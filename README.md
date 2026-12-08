@@ -45,6 +45,13 @@ interactively, or run it non-interactively with `--clean`:
 ./restore-browser-profiles.sh  # after starting+quitting each browser once
 ```
 
+Check that nothing got lost (works after Migration Assistant too): run
+`./inventory.sh ~/inventory-old.txt` on the old Mac, copy that file over,
+run `./inventory.sh ~/inventory-new.txt` on the new one, then
+`./compare-inventory.sh ~/inventory-old.txt ~/inventory-new.txt`.
+Keep the snapshots out of public repos: they list host name, private repo
+names, SSH key file names and GPG key IDs (no secret values).
+
 `restore.sh` is idempotent — re-run it as often as needed; it only does what is
 missing. Copy `restore.config.example.sh` to `restore.config.sh` to personalize
 it (essential apps, config repos, dotfiles, login items).
@@ -129,6 +136,8 @@ Collected from a real migration — these are the things that actually bite:
 | `restore.sh` | new Mac | full bootstrap: brew, Brewfile, runtimes, repos, dotfiles |
 | `restore-secrets.sh` | new Mac | GPG import, ~/.ssh permissions, dev logins |
 | `restore-browser-profiles.sh` | new Mac | Safe Storage keys + profiles back in place |
+| `inventory.sh` | both | snapshot, changes nothing but its output file: brew, casks, mas, VS Code, apps, login items, LaunchAgents, repos (`--sizes` adds folder sizes) |
+| `compare-inventory.sh` | new Mac | lists what the new Mac lacks compared to the old snapshot (exit 1 = gaps) |
 
 ## License
 
