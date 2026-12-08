@@ -9,7 +9,7 @@
 # ENV:    CODE_DIR (default ~/Code), INVENTORY_PATHS (one path per line, leading ~/ allowed)
 #
 # Changes nothing on the machine except OUTFILE (mode 600): git runs with
-# --no-optional-locks, gpg only when ~/.gnupg exists. The login-item query asks
+# --no-optional-locks, gpg only when ~/.gnupg exists (gpg may still start its agent). The login-item query asks
 # System Events, which can trigger a one-time macOS Automation prompt.
 # Prints no secret values: SSH keys and GPG keys by name/ID only, remote URLs
 # without user, token or query.
@@ -87,5 +87,6 @@ clean_url() { sed -E 's#^[a-zA-Z+]+://##; s#^[^@/]*@##; s#[?#].*$##; s#^github\.
       [ -e "$p" ] && printf '%s %s\n' "$(du -sg "$p" 2>/dev/null | cut -f1)" "$p"
     done
   fi
+  :
 } > "$OUT" || { echo "cannot write $OUT" >&2; exit 1; }
 echo "$OUT"
