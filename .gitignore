@@ -7,3 +7,7 @@ manual-apps.md
 secrets-backup/
 browser-backup/
 .DS_Store
+# inventory snapshots list host, private repos and key names
+inventory-*.txt
+old.txt
+new.txt
